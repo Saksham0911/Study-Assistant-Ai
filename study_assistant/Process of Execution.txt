@@ -1,0 +1,108 @@
+PHASE 1 — Install the Prerequisites
+Step 1: Install Python
+
+Open your browser → go to https://python.org/downloads
+Click the big yellow "Download Python 3.11.x" button
+Run the installer
+⚠️ IMPORTANT — on the first screen, check the box that says "Add Python to PATH" before clicking Install
+Click "Install Now"
+Once done, click "Close"
+Verify it worked:
+Press Win + R → type cmd → press Enter
+In the black window (Command Prompt), type:
+bashpython --version
+You should see something like Python 3.11.9. If you do, Python is ready.
+
+
+Step 2: Install Ollama
+
+Go to https://ollama.com
+Click "Download" → choose Windows
+Run the .exe installer — just click through it, no special settings
+Once installed, Ollama runs silently in the background (you'll see its icon in the system tray near the clock)
+Verify it worked:
+Open a new Command Prompt (Win + R → cmd)
+Type:
+bashollama --version
+You should see a version number like ollama version 0.x.x
+
+
+Step 3: Download the AI Models
+
+These are the two models your project needs. This will download them to your PC (they're large, so do this on a good internet connection):
+In Command Prompt, run these one at a time:
+bashollama pull llama3
+(This is ~4.7 GB — wait for it to complete, you'll see a progress bar)
+bashollama pull nomic-embed-text
+(This is ~274 MB — much faster)
+Verify both downloaded:
+bashollama list
+You should see both llama3 and nomic-embed-text listed.
+
+
+
+PHASE 2 — Set Up the Project
+
+Step 4: Create a Project Folder
+
+Open File Explorer
+Go to somewhere easy like your Desktop or C:\Users\YourName\
+Right-click → New → Folder
+Name it study_assistant
+
+
+Step 5: Save the Code Files
+
+Take the 3 files Claude gave you (app.py, rag_engine.py, requirements.txt) and place them inside the study_assistant folder.
+Your folder should look like:
+study_assistant/
+    app.py
+    rag_engine.py
+    requirements.txt
+
+
+Step 6: Open the Folder in Command Prompt
+
+Open File Explorer and navigate inside the study_assistant folder
+Click on the address bar at the top (where it shows the path)
+Type cmd and press Enter
+A Command Prompt will open already inside your project folder. You'll see the path in the prompt like:
+C:\Users\YourName\Desktop\study_assistant>
+
+
+Step 7: Install Python Libraries
+
+In that Command Prompt, run:
+bashpip install -r requirements.txt
+This reads requirements.txt and installs all 6 libraries automatically. You'll see a lot of text scrolling — that's normal. Wait until you get your prompt back (C:\...\study_assistant>).
+This may take 3–5 minutes depending on your internet speed.
+
+
+PHASE 3 — Run the App
+
+Step 8: Start Ollama (if not already running)
+
+Ollama should already be running in the background after installation. Double-check by looking at your system tray (bottom-right corner of screen, near the clock) — you should see the Ollama llama icon 🦙.
+If you don't see it, search "Ollama" in the Windows Start menu and open it.
+
+
+Step 9: Launch the App
+
+In your Command Prompt (still inside the study_assistant folder), run:
+bashstreamlit run app.py
+You'll see output like:
+  You can now view your Streamlit app in your browser.
+  Local URL: http://localhost:8501
+  Network URL: http://192.168.x.x:8501
+Your browser will open automatically with the app running at http://localhost:8501.
+
+
+PHASE 5 — Stopping & Restarting
+
+To stop the app:
+Go back to Command Prompt and press Ctrl + C
+To run it again next time:
+Open Command Prompt inside the study_assistant folder
+Just run:
+bashstreamlit run app.py
+That's it — no reinstalling, no re-downloading models.
